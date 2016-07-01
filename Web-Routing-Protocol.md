@@ -167,8 +167,8 @@ status | The status of the device to which the message is sent.
     String source
     String dest
     Array.String headers
-    Array.Array timing_values
-    Boolean include_timing_values
+    Array.Array spans
+    Boolean include_spans
     Binary payload
 }
 ~~~~~
@@ -180,8 +180,8 @@ transaction_uuid | The transaction key for the request and response.  The reques
 source | The device_id name of the device originating the request or response.
 dest | The device_id name of the target device of the request or response.
 headers | (optional) The headers associated with the payload.
-timing_values | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
-include_timing_values | (optional) If the timing values should be included in the response.
+spans | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
+include_spans | (optional) If the timing values should be included in the response.
 payload | The MsgPack bin format packed data.
 
 
