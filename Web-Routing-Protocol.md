@@ -269,7 +269,25 @@ Once a session is established, websocket ping messages MUST be sent from the dev
 The device SHALL NOT listen for any connection initiated by the web router.  All session initiation originates from the device.
 
 
+# CRUD Model
 
+Name | Type | CRUD Supported | Description
+-----|------|----------------|--------------
+`/hw-model` | string | R | The hardware model name.
+`/hw-serial-number` | string | R | The serial number.
+`/hw-manufacturer` | string | R | The device manufacturer.
+`/hw-mac` | string | R | The MAC address used to manage the device.
+`/hw-last-reboot-reason` | string | R | The last known reboot reason.
+`/fw-name` | string | R | The firmware name.
+`/boot-time` | number | R | The boot time in unix time.
+`/webpa-last-reconnect-reason` | string | R | The reason for the last reconnection.
+`/webpa-protocol` | string | R | The webpa protocol supported.
+`/webpa-url` | string | RU | The URL that the WRP client should reach out to.
+`/webpa-uuid` | string | RU | The UUID the device is assigned.
+`/webpa-inteface-used` | string | R | The device interface being used to connect to the cloud.
+`/tags` | map | RU | The storage object for the tags.
+`/tags/${name}` | string | CRD | The name of the tag to apply to each outgoing message.
+`/tags/${name}/expires` | number | CRUD | The expiration date for the tag.  After the expiration date has passed, the tag is removed.
 
 # Authorization Model
 
