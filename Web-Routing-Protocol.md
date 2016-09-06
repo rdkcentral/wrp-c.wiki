@@ -206,6 +206,46 @@ dest | The device_id name of the target device of the request or response.
 headers | (optional) The headers associated with the payload.
 payload | The bin format packed data.
 
+
+## CRUD Message Definition
+
+~~~~~
+{
+    Integer msg_type = ( 5 | 6 | 7 | 8 )
+    String transaction_uuid
+    String source
+    String dest
+    Array.String headers
+    Array.Array spans
+    Boolean include_spans
+    Integer status
+    String path
+    Map payload
+}
+~~~~~
+
+Name | Description
+-----|--------------
+msg_type | The message type for the CRUD interface.  (5 = Create, 6 = Retrieve, 7 = Update, 8 = Delete)
+source | The originating point of the request or response.
+dest | The destination point of the request or response.
+headers | (optional) The headers associated with the payload.
+spans | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
+include_spans | (optional) If the timing values should be included in the response.
+status | (optional) The response status.  Ignored during the request.
+path | The path to which to apply the payload.
+payload | (optional) The msgpacked format data.
+
+### Payload Usage
+
+Method | Request | Response
+---------|---------|-----------
+Create   | Name/value pairs for the new object | Resulting object
+Retrieve | Ignored | Requested object
+Update   | Name/value pair to update | Ignored
+Delete   | Ignored | Ignored
+
+
 ## Deprecated Messages
 
 The following messages have been deprecated and shall not be used.
