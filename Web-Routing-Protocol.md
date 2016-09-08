@@ -167,6 +167,7 @@ status | The status of the device to which the message is sent.
     String source
     String dest
     Array.String headers
+    Map[String] metadata
     Array.Array spans
     Boolean include_spans
     Binary payload
@@ -180,6 +181,7 @@ transaction_uuid | The transaction key for the request and response.  The reques
 source | The device_id name of the device originating the request or response.
 dest | The device_id name of the target device of the request or response.
 headers | (optional) The headers associated with the payload.
+metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
 spans | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
 include_spans | (optional) If the timing values should be included in the response.
 payload | The MsgPack bin format packed data.
@@ -194,6 +196,7 @@ payload | The MsgPack bin format packed data.
     String source
     String dest
     Array.String headers
+    Map[String] metadata
     Binary payload
 }
 ~~~~~
@@ -204,6 +207,7 @@ msg_type | The message type for the challenge response.  (SHALL be 4.)
 source | The device_id name of the device originating the request or response.
 dest | The device_id name of the target device of the request or response.
 headers | (optional) The headers associated with the payload.
+metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
 payload | The bin format packed data.
 
 
@@ -216,6 +220,7 @@ payload | The bin format packed data.
     String source
     String dest
     Array.String headers
+    Map[String] metadata
     Array.Array spans
     Boolean include_spans
     Integer status
@@ -230,6 +235,7 @@ msg_type | The message type for the CRUD interface.  (5 = Create, 6 = Retrieve, 
 source | The originating point of the request or response.
 dest | The destination point of the request or response.
 headers | (optional) The headers associated with the payload.
+metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
 spans | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
 include_spans | (optional) If the timing values should be included in the response.
 status | (optional) The response status.  Ignored during the request.
@@ -284,6 +290,8 @@ Name | Type | CRUD Supported | Description
 `/webpa-protocol` | string | R | The webpa protocol supported.
 `/webpa-url` | string | RU | The URL that the WRP client should reach out to.
 `/webpa-uuid` | string | RU | The UUID the device is assigned.
+`/webpa-backoff-max` | number | R | The maximum value of `c` in the [binary backoff algorithm](https://en.wikipedia.org/wiki/Exponential_backoff)
+`/webpa-ping-timeout` | number | R | The maximum time to wait between pings before assuming the connection is broken.
 `/webpa-inteface-used` | string | R | The device interface being used to connect to the cloud.
 `/tags` | map | RU | The storage object for the tags.
 `/tags/${name}` | string | CRD | The name of the tag to apply to each outgoing message.
