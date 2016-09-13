@@ -251,6 +251,24 @@ Retrieve | Ignored | Requested object
 Update   | Name/value pair to update | Ignored
 Delete   | Ignored | Ignored
 
+## On Device Service Registration Message Definition
+
+~~~~~
+{
+    Integer msg_type = 9
+    String service_name
+    String url
+}
+~~~~~
+
+Name | Description
+-----|--------------
+msg_type | The message type for the on-device service registration
+service_name | The originating point of the request or response
+url | The url to use when connecting to the nanomsg pipeline
+
+This message is used by on device services that wish to register for messages from the webpa cluster.  This message is not able to be routed off device.
+
 
 ## Deprecated Messages
 
