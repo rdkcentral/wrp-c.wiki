@@ -225,7 +225,7 @@ payload | The bin format packed data.
     Boolean include_spans
     Integer status
     String path
-    Map payload
+    String payload
 }
 ~~~~~
 
@@ -240,7 +240,7 @@ spans | (optional) An array of arrays of timing values as a list in the format: 
 include_spans | (optional) If the timing values should be included in the response.
 status | (optional) The response status.  Ignored during the request.
 path | The path to which to apply the payload.
-payload | (optional) The msgpacked format data.
+payload | (optional) The json encoded string.
 
 ### Payload Usage
 
