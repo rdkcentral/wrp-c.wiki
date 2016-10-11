@@ -308,7 +308,7 @@ Name | Type | CRUD Supported | Description
 `/webpa-protocol` | string | R | The webpa protocol supported.
 `/webpa-url` | string | RU | The URL that the WRP client should reach out to.
 `/webpa-uuid` | string | RU | The UUID the device is assigned.
-`/webpa-backoff-max` | number | R | The maximum value of `c` in the [binary backoff algorithm](https://en.wikipedia.org/wiki/Exponential_backoff)
+`/webpa-backoff-max` | number | R | The maximum value of `c` in the [binary backoff algorithm](https://en.wikipedia.org/wiki/Exponential_backoff).
 `/webpa-ping-timeout` | number | R | The maximum time to wait between pings before assuming the connection is broken.
 `/webpa-inteface-used` | string | R | The device interface being used to connect to the cloud.
 `/tags` | map | RU | The storage object for the tags.
