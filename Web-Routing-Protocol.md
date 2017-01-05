@@ -163,6 +163,7 @@ status | The status of the device to which the message is sent.
 ~~~~~
 {
     Integer msg_type = 3
+    String content_type
     String transaction_uuid
     String source
     String dest
@@ -177,6 +178,7 @@ status | The status of the device to which the message is sent.
 Name | Description
 -----|--------------
 msg_type | The message type for the request-response.  (SHALL be 3.)
+content_type | (optional) The media type of the payload.
 transaction_uuid | The transaction key for the request and response.  The requester may have several outstanding transactions, but must ensure that each transaction is unique per destination.  This SHOULD be a UUID, but the web router SHALL NOT validate this data.  The web router SHALL treat this data as opaque.
 source | The device_id name of the device originating the request or response.
 dest | The device_id name of the target device of the request or response.
@@ -193,6 +195,7 @@ payload | The MsgPack bin format packed data.
 ~~~~~
 {
     Integer msg_type = 4
+    String content_type
     String source
     String dest
     Array.String headers
@@ -204,6 +207,7 @@ payload | The MsgPack bin format packed data.
 Name | Description
 -----|--------------
 msg_type | The message type for the challenge response.  (SHALL be 4.)
+content_type | (optional) The media type of the payload.
 source | The device_id name of the device originating the request or response.
 dest | The device_id name of the target device of the request or response.
 headers | (optional) The headers associated with the payload.
