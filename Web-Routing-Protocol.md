@@ -273,6 +273,20 @@ url | The url to use when connecting to the nanomsg pipeline
 
 This message is used by on device services that wish to register for messages from the webpa cluster.  This message is not able to be routed off device.
 
+## On Device Service Alive Message Definition
+
+~~~~~
+{
+    Integer msg_type = 10
+}
+~~~~~
+
+Name | Description
+-----|--------------
+msg_type | The message type for the on-device service registration
+
+This message is used by on device services to indicate that a service is still alive.
+
 
 ## Deprecated Messages
 
