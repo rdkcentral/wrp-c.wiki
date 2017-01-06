@@ -283,7 +283,7 @@ This message is used by on device services that wish to register for messages fr
 
 Name | Description
 -----|--------------
-msg_type | The message type for the on-device service registration
+msg_type | The message type for the on-device service alive update
 
 This message is used by on device services to indicate that a service is still alive.
 
