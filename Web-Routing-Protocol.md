@@ -163,31 +163,42 @@ status | The status of the device to which the message is sent.
 ~~~~~
 {
     Integer msg_type = 3
-    String content_type
-    String transaction_uuid
     String source
     String dest
+    String content_type
+    String accept
+    String transaction_uuid
+    Integer status
+    Integer rdr
     Array.String headers
     Map[String] metadata
     Array.Array spans
     Boolean include_spans
     Binary payload
+
 }
 ~~~~~
 
 Name | Description
 -----|--------------
 msg_type | The message type for the request-response.  (SHALL be 3.)
-content_type | (optional) The media type of the payload.
-transaction_uuid | The transaction key for the request and response.  The requester may have several outstanding transactions, but must ensure that each transaction is unique per destination.  This SHOULD be a UUID, but the web router SHALL NOT validate this data.  The web router SHALL treat this data as opaque.
 source | The device_id name of the device originating the request or response.
 dest | The device_id name of the target device of the request or response.
+content_type | (optional) The media type of the payload.
+accept | (optional) The media type accepted in the response.
+transaction_uuid | The transaction key for the request and response.  The requester may have several outstanding transactions, but must ensure that each transaction is unique per destination.  This SHOULD be a UUID, but the web router SHALL NOT validate this data.  The web router SHALL treat this data as opaque.
+status | (optional) The response status from the originating service.  Not included in the during the request.
+rdr | (optional) The `request delivery response` is the delivery result of the previous (implied request) message with a matching `transaction_uuid`.
 headers | (optional) The headers associated with the payload.
 metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
 spans | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
 include_spans | (optional) If the timing values should be included in the response.
 payload | The MsgPack bin format packed data.
 
+*Request Delivery Response (rdr) Codes:*
+
+    * 0 - Delivered
+    * The rest are TBD today.
 
 
 ## Simple Event Definition
@@ -195,9 +206,9 @@ payload | The MsgPack bin format packed data.
 ~~~~~
 {
     Integer msg_type = 4
-    String content_type
     String source
     String dest
+    String content_type
     Array.String headers
     Map[String] metadata
     Binary payload
@@ -207,9 +218,9 @@ payload | The MsgPack bin format packed data.
 Name | Description
 -----|--------------
 msg_type | The message type for the challenge response.  (SHALL be 4.)
-content_type | (optional) The media type of the payload.
 source | The device_id name of the device originating the request or response.
 dest | The device_id name of the target device of the request or response.
+content_type | (optional) The media type of the payload.
 headers | (optional) The headers associated with the payload.
 metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
 payload | The bin format packed data.
@@ -220,16 +231,17 @@ payload | The bin format packed data.
 ~~~~~
 {
     Integer msg_type = ( 5 | 6 | 7 | 8 )
-    String transaction_uuid
     String source
     String dest
+    String transaction_uuid
     Array.String headers
     Map[String] metadata
     Array.Array spans
     Boolean include_spans
     Integer status
+    Integer rdr
     String path
-    String payload
+    String objects
 }
 ~~~~~
 
@@ -242,9 +254,10 @@ headers | (optional) The headers associated with the payload.
 metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
 spans | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
 include_spans | (optional) If the timing values should be included in the response.
-status | (optional) The response status.  Ignored during the request.
+status | (optional) The response status from the originating service.  Not included in the during the request.
+rdr | (optional) The `request delivery response` is the delivery result of the previous (implied request) message with a matching `transaction_uuid`.
 path | The path to which to apply the payload.
-payload | (optional) The json encoded string.
+objects | (optional) The json encoded string representing the objects.
 
 ### Payload Usage
 
