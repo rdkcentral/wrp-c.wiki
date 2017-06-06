@@ -343,7 +343,6 @@ Name | Type | CRUD Supported | Description
 `/boot-time` | number | R | The boot time in unix time.
 `/local-url` | string | R | The local nanomsg URL for parodus.  Defaults to `tcp://127.0.0.1:6665` if not specified.
 `/service-discovery-url` | string | R | The local service discovery agent URL Parodus should use.  Defaults to empty and is not used if not specified.
-
 `/webpa-last-reconnect-reason` | string | R | The reason for the last reconnection.
 `/webpa-protocol` | string | R | The webpa protocol supported.
 `/webpa-url` | string | RU | The URL that the WRP client should reach out to.
