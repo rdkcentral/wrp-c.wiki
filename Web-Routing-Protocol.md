@@ -350,9 +350,8 @@ Name | Type | CRUD Supported | Description
 `/webpa-backoff-max` | number | R | The maximum value of `c` in the [binary backoff algorithm](https://en.wikipedia.org/wiki/Exponential_backoff).
 `/webpa-ping-timeout` | number | R | The maximum time to wait between pings before assuming the connection is broken.
 `/webpa-inteface-used` | string | R | The device interface being used to connect to the cloud.
-`/tags` | map | RU | The storage object for the tags.
-`/tags/${name}` | string | CRD | The name of the tag to apply to each outgoing message.
-`/tags/${name}/expires` | number | CRUD | The expiration date for the tag.  After the expiration date has passed, the tag is removed.
+`/tags` | map | R | The list of tags.
+`/tag/${name}` | object | CRUD | The name of the tag to apply to each outgoing message.  The object contains the attribute `expires` which is a `number` representing the unix time the tag object expires and is automatically removed.  Each object name is unique and is not duplicated.  Creation of existing tags is an error.  Updating a non-existing tag is allowed & an implied creation.
 
 # Authorization Model
 
