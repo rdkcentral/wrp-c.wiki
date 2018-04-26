@@ -246,7 +246,7 @@ payload | The bin format packed data.
     Integer status
     Integer rdr
     String path
-    String objects
+    Binary payload
 }
 ~~~~~
 
@@ -263,7 +263,7 @@ include_spans | (optional) If the timing values should be included in the respon
 status | (optional) The response status from the originating service.  Not included in the during the request.
 rdr | (optional) The `request delivery response` is the delivery result of the previous (implied request) message with a matching `transaction_uuid`.
 path | The path to which to apply the payload.
-objects | (optional) The json encoded string representing the objects.
+payload | (optional) The json encoded string representing the objects.
 
 ### Payload Usage
 
