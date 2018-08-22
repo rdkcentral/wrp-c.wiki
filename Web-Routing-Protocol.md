@@ -174,6 +174,7 @@ status | The status of the device to which the message is sent.
     Array.String headers
     Map[String] metadata
     Array.Array spans
+    String span_parent
     Boolean include_spans
     Binary payload
 
@@ -193,8 +194,9 @@ rdr | (optional) The `request delivery response` is the delivery result of the p
 partner_ids | (optional) The list of partner ids the message is meant to target.  If the item is missing and the device has a `partner id` or the device does not find a match, the request shall be disregarded & a response with `status` of `403` sent back to the sender.
 headers | (optional) The headers associated with the payload.
 metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
-spans | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
-include_spans | (optional) If the timing values should be included in the response.
+spans | (optional) An array of arrays of timing values as a list in the format: "parent" (string), "name" (string), "start time" (int), "duration" (int), "status" (int)
+span_parent | (optional) If the spans should be included, this field is included in the request.  This string is the root parent for the spans below to link to.
+include_spans | (optional) (**Deprecated**) If the timing values should be included in the response.
 payload | The MsgPack bin format packed data.
 
 *Request Delivery Response (rdr) Codes:*
@@ -258,8 +260,9 @@ dest | The destination point of the request or response.
 partner_ids | (optional) The list of partner ids the message is meant to target.  If the item is missing and the device has a `partner id` or the device does not find a match, the request shall be disregarded & a response with `status` of `403` sent back to the sender.
 headers | (optional) The headers associated with the payload.
 metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
-spans | (optional) An array of arrays of timing values as a list in the format: "name", "start time", "duration"
-include_spans | (optional) If the timing values should be included in the response.
+spans | (optional) An array of arrays of timing values as a list in the format: "parent" (string), "name" (string), "start time" (int), "duration" (int), "status" (int)
+span_parent | (optional) If the spans should be included, this field is included in the request.  This string is the root parent for the spans below to link to.
+include_spans | (optional) (**Deprecated**) If the timing values should be included in the response.
 status | (optional) The response status from the originating service.  Not included in the during the request.
 rdr | (optional) The `request delivery response` is the delivery result of the previous (implied request) message with a matching `transaction_uuid`.
 path | The path to which to apply the payload.
