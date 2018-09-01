@@ -240,6 +240,8 @@ payload | The bin format packed data.
     String source
     String dest
     String transaction_uuid
+    String content_type
+    String accept
     Array.String partner_ids
     Array.String headers
     Map[String] metadata
@@ -257,6 +259,9 @@ Name | Description
 msg_type | The message type for the CRUD interface.  (5 = Create, 6 = Retrieve, 7 = Update, 8 = Delete)
 source | The originating point of the request or response.
 dest | The destination point of the request or response.
+transaction_uuid | The transaction key for the request and response.  The requester may have several outstanding transactions, but must ensure that each transaction is unique per destination.  This SHOULD be a UUID, but the web router SHALL NOT validate this data.  The web router SHALL treat this data as opaque.
+content_type | (optional) The media type of the payload.
+accept | (optional) The media type accepted in the response.
 partner_ids | (optional) The list of partner ids the message is meant to target.  If the item is missing and the device has a `partner id` or the device does not find a match, the request shall be disregarded & a response with `status` of `403` sent back to the sender.
 headers | (optional) The headers associated with the payload.
 metadata | (optional) The map of name/value pairs used by consumers of WRP messages for filtering & other purposes.
