@@ -314,6 +314,20 @@ msg_type | The message type for the on-device service alive update
 
 This message is used by on device services to indicate that a service is still alive.
 
+## Unknown Message Definition
+
+~~~~~
+{
+    Integer msg_type = 11
+}
+~~~~~
+
+Name | Description
+-----|--------------
+msg_type | The message type for the non-route-able unknown message
+
+This message is used to represent a message that was lost, missing or otherwise unable to be presented but that there was an event.  Generally this message would be returned with a list of other WRP messages to show partial data loss versus omitting the message existance.
+
 
 ## Deprecated Messages
 
